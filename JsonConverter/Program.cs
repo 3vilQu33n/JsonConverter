@@ -21,7 +21,12 @@ namespace JsonConverter
             List<Devices> devicesList = Devices.GetDevicesList(xlWorkbook);
             List<OrgUnits> orgUnitsList = OrgUnits.GetOrgUnitsList(xlWorkbook);
             List<Areas> areasList = Areas.GetAreasList(xlWorkbook);
-            
+            List<Adapters> adaptersList = Adapters.GetAdaptersList(xlWorkbook);
+            List<ScriptSignals> scriptSignalsList = ScriptSignals.GetScriptSignalsList(xlWorkbook);
+            List<Signals> signalsList = Signals.GetSignalsList(xlWorkbook);
+            CompressionSettings compressionSettings = new CompressionSettings();
+
+
             Sites.AssignUserAssignmentsToSites(sitesList, userAssignmentsList);
             Sites.AssignMeasureAggregationsToSites(sitesList, measureAggregationsList);
             
@@ -73,6 +78,27 @@ namespace JsonConverter
             
             File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\OrgUnits.json", "{\"orgUnits\":" + jsonOrgUnits + "}");
 
+            Adapters.AssignUserAssignmentsToAdapters(adaptersList, userAssignmentsList);
+
+            string jsonAdapters = JsonConvert.SerializeObject(adaptersList, new JsonSerializerSettings()
+            {
+                ContractResolver = new CamelCasePropertyNamesContractResolver(),
+                Formatting = Formatting.Indented,
+                NullValueHandling = NullValueHandling.Ignore
+            });
+            
+            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Adapters.json", "{\"adapters\":" + jsonAdapters + "}");
+            
+            Signals.AssignUserAssignmentsToSignals(signalsList, userAssignmentsList);
+            string jsonSignals = JsonConvert.SerializeObject(signalsList, new JsonSerializerSettings()
+            {
+                ContractResolver = new CamelCasePropertyNamesContractResolver(),
+                Formatting = Formatting.Indented,
+                NullValueHandling = NullValueHandling.Ignore
+            });
+            
+            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Signals.json", "{\"signals\":" + jsonSignals + "}");
+            
             xlWorkbook.Close();
             xlApp.Quit();
         }

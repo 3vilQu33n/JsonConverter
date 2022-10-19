@@ -1,3 +1,5 @@
+using System.Data;
+
 namespace JsonConverter
 {
     public struct ExcelVariables
@@ -83,14 +85,67 @@ namespace JsonConverter
             
             public struct Adapters
             {
+                public const string worksheetName = "Adapters";
                 public const string name = "name";
                 public const string configuration = "configuration";
                 public const string enabled = "enabled";
                 public const string adapterType = "adapterType";
                 public const string timeZone = "timeZone";
-                public const string traceTravel = "traceTravel";
+                public const string traceLevel = "traceLevel";
                 public const string serverName = "serverName";
                 public const string ownerName = "ownerName";
+            }
+            
+            public struct Signals
+            {
+                public const string worksheetName = "Signals";
+                public const string active = "active";
+                public const string deviceName = "deviceName";
+                public const string name = "name";
+                public const string alias = "alias";
+                public const string description = "description";
+                public const string counter = "counter";
+                public const string counterOverflow = "counterOverflow";
+                public const string type = "type";
+                public const string configuration = "configurateion";
+                public const string factor = "factor";
+                public const string conversionFactorFrom = "conversionFactorFrom";
+                public const string conversionFactorTo = "conversionFachtorTo";
+                public const string deadband = "deadband";
+                public const string timeDeadband = "timeDeadband";
+                public const string plausibilityDelta = "plausibilityDelta";
+                public const string gapInterval = "gapInterval";
+                public const string interpolate = "interpolate";
+                public const string inactivityInterval = "inactivityInterval";
+                public const string log = "log";
+                public const string stream = "stream";
+                public const string mode = "mode";
+                public const string script = "script";
+                public const string readAccess = "readAccess";
+                public const string writeAccess = "writeAccess";
+                public const string minValue = "minValue";
+                public const string maxValue = "maxValue";
+                public const string isCounter = "isCounter";
+                public const string useAbsoluteValue = "useAbsoluteValue";
+                public const string compressionAlgorithm = "compressionAlgorithm";
+                public const string staleDataDetectionInterval = "staleDataDetectionInterval";
+            }
+            
+            public struct ScriptSignals
+            {
+                public const string worksheetName = "ScriptSignals";
+                public const string deviceName = "deviceName";
+                public const string signalName = "signalName";
+                public const string parameterName = "parameterName";
+                public const string testValue = "testValue";
+            }
+            
+            public struct CompressionSettings
+            {
+                public const string worksheetName = "CompressionSettings";
+                public const string deviation = "deviation";
+                public const string minimumTimeInterval = "minimumTimeInterval";
+                public const string maximumTimeInterval = "maximumTimeInterval";
             }
         }
 }
