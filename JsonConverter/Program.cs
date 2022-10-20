@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using Microsoft.Office.Interop.Excel;
 using Newtonsoft.Json;
@@ -10,9 +12,19 @@ namespace JsonConverter
     {
         public static void Main(string[] args)
         {
+            string sourceFilePath;
+            string outputFilePath;
+            
+            for (int i = 0; i <= args.Length-1; i++)
+            {
+                sourceFilePath = args[0];
+                outputFilePath = args[1];
+            }
+            return;
+            
             Application xlApp = new Application();
             Workbook xlWorkbook =
-                xlApp.Workbooks.Open(@"C:\Users\Teresa\Desktop\Master_data_file_WEST_20211214.xlsx");
+                xlApp.Workbooks.Open(@"C:\Users\Teresa\Desktop\InputForJson.xlsx");
 
             List<Sites> sitesList = Sites.GetSitesList(xlWorkbook);
             List<UserAssignments> userAssignmentsList = UserAssignments.GetUserAssignmentsList(xlWorkbook);
