@@ -8,6 +8,7 @@ namespace JsonConverter
     public class Adapters
     {
         [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(Name);
+        [JsonIgnore] string WorksheetName { get; set; }
 
         public string Name { get; set; }
         public string Configuration { get; set; }
@@ -49,8 +50,7 @@ namespace JsonConverter
 
         public static List<Adapters> GetAdaptersList(Excel.Workbook dasWorkbook)
         {
-            Excel.Worksheet localWorksheet =
-                (dasWorkbook.Worksheets[ExcelVariables.Adapters.worksheetName] as Excel.Worksheet);
+            Excel.Worksheet localWorksheet = dasWorkbook.Worksheets[ExcelVariables.Adapters.worksheetName] as Excel.Worksheet;
             List<Adapters> adaptersList = new List<Adapters>();
             if (localWorksheet != null)
             {

@@ -12,11 +12,6 @@ namespace JsonConverter
     {
         public static void Main(string[] args)
         {
-            Console.WriteLine($"parameter count = {args.Length}");
-            for (int i = 0; i < args.Length-1; i++)
-            {
-                Console.WriteLine($"Arg[{i}] = [{args[i]}]");
-            }
             Application xlApp = new Application();
             Workbook xlWorkbook =
                 xlApp.Workbooks.Open(@"C:\Users\Teresa\Desktop\InputForJson.xlsx");
@@ -31,7 +26,7 @@ namespace JsonConverter
             List<Adapters> adaptersList = Adapters.GetAdaptersList(xlWorkbook);
             List<ScriptSignals> scriptSignalsList = ScriptSignals.GetScriptSignalsList(xlWorkbook);
             List<Signals> signalsList = Signals.GetSignalsList(xlWorkbook);
-            CompressionSettings compressionSettings = new CompressionSettings();
+            CompressionSettings compressionSettings = CompressionSettings.GetCompressionSettings(xlWorkbook);
             
             
             Sites.AssignUserAssignmentsToSites(sitesList, userAssignmentsList);

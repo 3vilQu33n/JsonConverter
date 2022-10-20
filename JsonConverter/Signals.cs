@@ -564,20 +564,19 @@ namespace JsonConverter
             List<ScriptSignals> scriptSignalsList)
         {
             Signals currentSignal = null;
-            for (int i = 0; i <= signalsList.Count; i++)
+            for (int i = 0; i < signalsList.Count; i++)
             {
                 currentSignal = signalsList[i];
                 for (int j = 0; j < scriptSignalsList.Count; j++)
                 {
                     currentSignal.ScriptSignals.Add(JsonConverter.ScriptSignals.CopyScriptSignals(scriptSignalsList[j]));
                 }
-                
-                if (currentSignal.ScriptSignals.Count==0)
+
+                if (currentSignal.ScriptSignals.Count == 0)
                 {
                     currentSignal.ScriptSignals = null;
                 }
             }
-            
         }
         
     }
