@@ -571,7 +571,13 @@ namespace JsonConverter
                 {
                     currentSignal.ScriptSignals.Add(JsonConverter.ScriptSignals.CopyScriptSignals(scriptSignalsList[j]));
                 }
+                
+                if (currentSignal.ScriptSignals.Count==0)
+                {
+                    currentSignal.ScriptSignals = null;
+                }
             }
+            
         }
         
     }

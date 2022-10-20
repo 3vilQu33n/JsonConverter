@@ -36,16 +36,12 @@ namespace JsonConverter
                 public const string hwVersion = "hwVersion";
                 public const string swVersion = "swVersion";
                 public const string configuration = "configuration";
-                public const string userName = "userName";
-                public const string roleNames = "roleNames";
                 public const string overwriteEventPriorityValue = "overwriteEventPriorityValue";
                 public const string suppressionMode = "suppressionMode";
                 public const string suppressAlarm = "suppressAlarm";
                 public const string suppressionStartDate = "suppressionStartDate";
                 public const string suppressionEndDate = "suppressionEndDate";
                 public const string entityName = "entityName";
-                public const string measureGroup = "measureGroup";
-                public const string measureType = "measureType";
             }
             
             public struct OrgUnits
@@ -110,7 +106,7 @@ namespace JsonConverter
                 public const string configuration = "configurateion";
                 public const string factor = "factor";
                 public const string conversionFactorFrom = "conversionFactorFrom";
-                public const string conversionFactorTo = "conversionFachtorTo";
+                public const string conversionFactorTo = "conversionFactorTo";
                 public const string deadband = "deadband";
                 public const string timeDeadband = "timeDeadband";
                 public const string plausibilityDelta = "plausibilityDelta";

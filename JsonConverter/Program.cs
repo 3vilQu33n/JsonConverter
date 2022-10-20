@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using Microsoft.Office.Interop.Excel;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -10,10 +12,15 @@ namespace JsonConverter
     {
         public static void Main(string[] args)
         {
+            Console.WriteLine($"parameter count = {args.Length}");
+            for (int i = 0; i < args.Length-1; i++)
+            {
+                Console.WriteLine($"Arg[{i}] = [{args[i]}]");
+            }
             Application xlApp = new Application();
             Workbook xlWorkbook =
-                xlApp.Workbooks.Open(@"C:\Users\Teresa\Desktop\Master_data_file_WEST_20211214.xlsx");
-
+                xlApp.Workbooks.Open(@"C:\Users\Teresa\Desktop\InputForJson.xlsx");
+            
             List<Sites> sitesList = Sites.GetSitesList(xlWorkbook);
             List<UserAssignments> userAssignmentsList = UserAssignments.GetUserAssignmentsList(xlWorkbook);
             List<MeasureAggregations> measureAggregationsList =
@@ -25,8 +32,8 @@ namespace JsonConverter
             List<ScriptSignals> scriptSignalsList = ScriptSignals.GetScriptSignalsList(xlWorkbook);
             List<Signals> signalsList = Signals.GetSignalsList(xlWorkbook);
             CompressionSettings compressionSettings = new CompressionSettings();
-
-
+            
+            
             Sites.AssignUserAssignmentsToSites(sitesList, userAssignmentsList);
             Sites.AssignMeasureAggregationsToSites(sitesList, measureAggregationsList);
             
@@ -67,7 +74,7 @@ namespace JsonConverter
             
             OrgUnits.AssignUserAssignmentsToOrgUnits(orgUnitsList, userAssignmentsList);
             OrgUnits.AssignMeasureAggregationsToOrgUnits(orgUnitsList, measureAggregationsList);
-
+            
             string jsonOrgUnits = JsonConvert.SerializeObject(orgUnitsList, new JsonSerializerSettings()
             {
                 ContractResolver = new CamelCasePropertyNamesContractResolver(),
@@ -77,7 +84,7 @@ namespace JsonConverter
             });
             
             File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\OrgUnits.json", "{\"orgUnits\":" + jsonOrgUnits + "}");
-
+            
             Adapters.AssignUserAssignmentsToAdapters(adaptersList, userAssignmentsList);
 
             string jsonAdapters = JsonConvert.SerializeObject(adaptersList, new JsonSerializerSettings()
@@ -90,6 +97,7 @@ namespace JsonConverter
             File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Adapters.json", "{\"adapters\":" + jsonAdapters + "}");
             
             Signals.AssignUserAssignmentsToSignals(signalsList, userAssignmentsList);
+            Signals.AssignScriptSignalsToSignals(signalsList,scriptSignalsList);
             string jsonSignals = JsonConvert.SerializeObject(signalsList, new JsonSerializerSettings()
             {
                 ContractResolver = new CamelCasePropertyNamesContractResolver(),
