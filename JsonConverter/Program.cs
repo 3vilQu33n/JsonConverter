@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using Microsoft.Office.Interop.Excel;
 using Newtonsoft.Json;
@@ -12,19 +11,43 @@ namespace JsonConverter
     {
         public static void Main(string[] args)
         {
-            string sourceFilePath;
-            string outputFilePath;
+            FileInfo sourceFilePath = null;
+            DirectoryInfo outputFilePath = null;
+
+            //Console.WriteLine(args.Length.ToString());
             
-            for (int i = 0; i <= args.Length-1; i++)
+            if (args.Length > 0)
             {
-                sourceFilePath = args[0];
-                outputFilePath = args[1];
+                if (Path.HasExtension(".xlsx"))
+                {
+                    sourceFilePath = new FileInfo(args[0]);
+                }
+                else
+                {
+                    Console.WriteLine("Invalid FileExtension, " +
+                                      "Expected: *.xlsx" +
+                                      "Found: *"+ Path.GetExtension(sourceFilePath.ToString()));
+                }
             }
-            return;
+            else
+            {
+                return;
+            }
+
+            if (args.Length > 1)
+            {
+                outputFilePath = new DirectoryInfo(args[1]);
+            }
+            else
+            {
+                outputFilePath = sourceFilePath.Directory;
+            }
+
+            Console.WriteLine(sourceFilePath);
             
             Application xlApp = new Application();
             Workbook xlWorkbook =
-                xlApp.Workbooks.Open(@"C:\Users\Teresa\Desktop\InputForJson.xlsx");
+                xlApp.Workbooks.Open(sourceFilePath.FullName);
 
             List<Sites> sitesList = Sites.GetSitesList(xlWorkbook);
             List<UserAssignments> userAssignmentsList = UserAssignments.GetUserAssignmentsList(xlWorkbook);
@@ -36,7 +59,7 @@ namespace JsonConverter
             List<Adapters> adaptersList = Adapters.GetAdaptersList(xlWorkbook);
             List<ScriptSignals> scriptSignalsList = ScriptSignals.GetScriptSignalsList(xlWorkbook);
             List<Signals> signalsList = Signals.GetSignalsList(xlWorkbook);
-            CompressionSettings compressionSettings = new CompressionSettings();
+            
 
 
             Sites.AssignUserAssignmentsToSites(sitesList, userAssignmentsList);
@@ -49,8 +72,9 @@ namespace JsonConverter
                 NullValueHandling = NullValueHandling.Ignore,
                 DateFormatHandling = DateFormatHandling.IsoDateFormat
             });
-            
-            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Sites.json", "{\"sites\":" + jsonSites + "}");
+            Console.WriteLine(outputFilePath);
+            File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputSites.json"), "{\"sites\":" + jsonSites + "}");
+
             
             Devices.AssignUserAssignmentsToDevices(devicesList, userAssignmentsList);
             
@@ -61,8 +85,9 @@ namespace JsonConverter
                 NullValueHandling = NullValueHandling.Ignore,
                 DateFormatHandling = DateFormatHandling.IsoDateFormat
             });
-            
-            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Devices.json", "{\"devices\":" + jsonDevices + "}");
+
+
+            File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputDevices.json"), "{\"devices\":" + jsonDevices + "}");
             
             Areas.AssignUserAssignmentsToAreas(areasList, userAssignmentsList);
             Areas.AssignMeasureAggregationsToAreas(areasList, measureAggregationsList);
@@ -75,7 +100,7 @@ namespace JsonConverter
                 DateFormatHandling = DateFormatHandling.IsoDateFormat
             });
             
-            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Areas.json", "{\"areas\":" + jsonAreas + "}");
+            File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputAreas.json"), "{\"areas\":" + jsonAreas + "}");
             
             OrgUnits.AssignUserAssignmentsToOrgUnits(orgUnitsList, userAssignmentsList);
             OrgUnits.AssignMeasureAggregationsToOrgUnits(orgUnitsList, measureAggregationsList);
@@ -88,7 +113,7 @@ namespace JsonConverter
                 DateFormatHandling = DateFormatHandling.IsoDateFormat
             });
             
-            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\OrgUnits.json", "{\"orgUnits\":" + jsonOrgUnits + "}");
+            File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputOrgUnits.json"), "{\"orgUnits\":" + jsonOrgUnits + "}");
 
             Adapters.AssignUserAssignmentsToAdapters(adaptersList, userAssignmentsList);
 
@@ -99,9 +124,10 @@ namespace JsonConverter
                 NullValueHandling = NullValueHandling.Ignore
             });
             
-            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Adapters.json", "{\"adapters\":" + jsonAdapters + "}");
+            File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputAdapters.json"), "{\"adapters\":" + jsonAdapters + "}");
             
             Signals.AssignUserAssignmentsToSignals(signalsList, userAssignmentsList);
+            Signals.AssignScriptSignalsToSignals(signalsList, scriptSignalsList);
             string jsonSignals = JsonConvert.SerializeObject(signalsList, new JsonSerializerSettings()
             {
                 ContractResolver = new CamelCasePropertyNamesContractResolver(),
@@ -109,7 +135,7 @@ namespace JsonConverter
                 NullValueHandling = NullValueHandling.Ignore
             });
             
-            File.WriteAllText(@"C:\Users\Teresa\Desktop\Json\Signals.json", "{\"signals\":" + jsonSignals + "}");
+            File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputSignals.json"), "{\"signals\":" + jsonSignals + "}");
             
             xlWorkbook.Close();
             xlApp.Quit();

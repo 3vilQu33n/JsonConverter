@@ -52,59 +52,6 @@ namespace JsonConverter
             }
         }
 
-        public static CompressionSettings GetCompressionSettings(Excel.Workbook dasWorkbook)
-        {
-            Excel.Worksheet localWorksheet = (dasWorkbook.Worksheets[ExcelVariables.CompressionSettings.worksheetName] as Excel.Worksheet);
-            CompressionSettings compressionSettings = new CompressionSettings();
-            if (localWorksheet != null)
-            {
-                int rowCount = ExcelFunctions.LastRowTotal(localWorksheet);
-                int colCount = ExcelFunctions.LastColumnTotal(localWorksheet);
-
-                for (int row = 1; row <= rowCount; row++)
-                {
-                    if (row > 1)
-                    {
-                        CompressionSettings CompressionSettings = new CompressionSettings();
-                        for (int column = 1; column <= colCount; column++)
-                        {
-                            if (((Excel.Range)localWorksheet.Cells[row, column]).Value == null)
-                            {
-                                continue;
-                            }
-                            else
-                            {
-                                try
-                                {
-                                    string header = ((Excel.Range)localWorksheet.Cells[1, column]).Value.ToString();
-
-                                    if (header == ExcelVariables.CompressionSettings.deviation)
-                                    {
-                                        compressionSettings.SetDeviation(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
-                                    }
-                                    else if (header == ExcelVariables.CompressionSettings.maximumTimeInterval)
-                                    {
-                                        compressionSettings.SetMaximumTimeInterval(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
-                                    }
-                                    else if (header == ExcelVariables.CompressionSettings.minimumTimeInterval)
-                                    {
-                                        compressionSettings.SetMinimumTimeInterval(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
-                                    }
-                                }
-                                catch (Exception e)
-                                {
-                                    Console.WriteLine(e);
-                                    throw;
-                                }
-                            }
-                        }
-
-                        
-                    }
-                }
-            }
-
-            return compressionSettings;
-        }
+        
     }
 }

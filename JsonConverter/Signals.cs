@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Runtime.Remoting.Messaging;
-using System.Threading;
 using Newtonsoft.Json;
 using Excel = Microsoft.Office.Interop.Excel;
 
@@ -519,6 +516,20 @@ namespace JsonConverter
                                     {
                                         signals.SetStaleDataDetectionInterval(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
                                     }
+                                    else if (header == ExcelVariables.Signals.deviation)
+                                    {
+                                        signals.CompressionSettings.SetDeviation(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
+                                    }
+                                    else if (header == ExcelVariables.Signals.minimumTimeInterval)
+                                    {
+                                        signals.CompressionSettings.SetMinimumTimeInterval(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
+                                    }
+                                    else if (header == ExcelVariables.Signals.maximumTimeInterval)
+                                    {
+                                        signals.CompressionSettings.SetMaximumTimeInterval(
+                                            ((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
+                                    }
+                                    
                                 }
                                 catch (Exception e)
                                 {
@@ -564,7 +575,7 @@ namespace JsonConverter
             List<ScriptSignals> scriptSignalsList)
         {
             Signals currentSignal = null;
-            for (int i = 0; i <= signalsList.Count; i++)
+            for (int i = 0; i < signalsList.Count; i++)
             {
                 currentSignal = signalsList[i];
                 for (int j = 0; j < scriptSignalsList.Count; j++)
@@ -573,6 +584,5 @@ namespace JsonConverter
                 }
             }
         }
-        
     }
 }
