@@ -18,7 +18,7 @@ namespace JsonConverter
 
           public  void SetPath(string path)
           {
-              Path = path.Split(',');
+              Path = path.Split('/');
               for (int i = 0; i < Path.Length; i++)
               {
                   Path[i] = Path[i].Trim();

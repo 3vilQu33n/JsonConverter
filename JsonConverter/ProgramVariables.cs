@@ -125,6 +125,9 @@ namespace JsonConverter
                 public const string useAbsoluteValue = "useAbsoluteValue";
                 public const string compressionAlgorithm = "compressionAlgorithm";
                 public const string staleDataDetectionInterval = "staleDataDetectionInterval";
+                public const string deviation = "deviation";
+                public const string minimumTimeInterval = "minimumTimeInterval";
+                public const string maximumTimeInterval = "maximumTimeInterval";
             }
             
             public struct ScriptSignals
