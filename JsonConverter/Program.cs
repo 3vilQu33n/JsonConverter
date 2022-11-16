@@ -59,6 +59,7 @@ namespace JsonConverter
             List<Adapters> adaptersList = Adapters.GetAdaptersList(xlWorkbook);
             List<ScriptSignals> scriptSignalsList = ScriptSignals.GetScriptSignalsList(xlWorkbook);
             List<Signals> signalsList = Signals.GetSignalsList(xlWorkbook);
+            CompressionSettings compressionSettings = CompressionSettings.GetCompressionSettings(xlWorkbook);
             
 
 
