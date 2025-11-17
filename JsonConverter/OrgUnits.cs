@@ -7,14 +7,14 @@ namespace JsonConverter
 {
     public class OrgUnits
     {
-        [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(Alias);
-        public List<UserAssignments> UserAssignments;
-        public List<MeasureAggregations> MeasureAggregations;
+        [JsonIgnore] private bool IsFilled => !string.IsNullOrEmpty(Alias);
+        private List<UserAssignments> _userAssignments;
+        private List<MeasureAggregations> _measureAggregations;
 
-        public  string Alias { get; set; }
-        public  string[] Path { get; set; }
+        private  string Alias { get; set; }
+        private  string[] Path { get; set; }
 
-        public  void SetPath(string path)
+        private  void SetPath(string path)
         {
             Path = path.Split('/');
             for (int i = 0; i < Path.Length; i++)
@@ -23,12 +23,12 @@ namespace JsonConverter
             }
         }
 
-        public  string Page { get; set; }
+        private  string Page { get; set; }
 
         public OrgUnits()
         {
-            UserAssignments = new List<UserAssignments>();
-            MeasureAggregations = new List<MeasureAggregations>();
+            _userAssignments = new List<UserAssignments>();
+            _measureAggregations = new List<MeasureAggregations>();
         }
 
         public static List<OrgUnits> GetOrgUnitsList(Excel.Workbook dasWorkbook)
@@ -103,12 +103,12 @@ namespace JsonConverter
                 {
                     if (userAssignmentsList[j].EntityType == "OrgUnit")
                     {
-                        currentOrgUnit.UserAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
+                        currentOrgUnit._userAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
                     }
                 }
-                if (currentOrgUnit.UserAssignments.Count==0)
+                if (currentOrgUnit._userAssignments.Count==0)
                 {
-                    currentOrgUnit.UserAssignments = null;
+                    currentOrgUnit._userAssignments = null;
                 }
             }
         }
@@ -124,12 +124,12 @@ namespace JsonConverter
                 {
                     if (measureAggregationsList[j].EntityType == "OrgUnit")
                     {
-                        currentOrgUnit.MeasureAggregations.Add(JsonConverter.MeasureAggregations.CopyMeasureAggregation(measureAggregationsList[j]));
+                        currentOrgUnit._measureAggregations.Add(JsonConverter.MeasureAggregations.CopyMeasureAggregation(measureAggregationsList[j]));
                     }
                 }
-                if (currentOrgUnit.MeasureAggregations.Count==0)
+                if (currentOrgUnit._measureAggregations.Count==0)
                 {
-                    currentOrgUnit.MeasureAggregations = null;
+                    currentOrgUnit._measureAggregations = null;
                 }
             }
         }

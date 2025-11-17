@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
 using Microsoft.Office.Interop.Excel;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
@@ -13,9 +12,9 @@ namespace JsonConverter
         public static void Main(string[] args)
         {
             FileInfo sourceFilePath = null;
-            DirectoryInfo outputFilePath = null;
+            DirectoryInfo outputFilePath;
 
-            //Console.WriteLine(args.Length.ToString());
+            //Path for Drag and Drop
             
             if (args.Length > 0)
             {
@@ -27,13 +26,14 @@ namespace JsonConverter
                 {
                     Console.WriteLine("Invalid FileExtension, " +
                                       "Expected: *.xlsx" +
-                                      "Found: *"+ Path.GetExtension(sourceFilePath.ToString()));
+                                      "Found: *" + Path.GetExtension(sourceFilePath.ToString()));
                 }
             }
             else
             {
                 return;
             }
+
 
             if (args.Length > 1)
             {
@@ -46,10 +46,14 @@ namespace JsonConverter
 
             Console.WriteLine(sourceFilePath);
             
+            // Start ExcelApplication
             Application xlApp = new Application();
+            
+            // Open Workbook
             Workbook xlWorkbook =
                 xlApp.Workbooks.Open(sourceFilePath.FullName);
             
+            // Calling the methods with xlWorkbook as passing parameter
             List<Sites> sitesList = Sites.GetSitesList(xlWorkbook);
             List<UserAssignments> userAssignmentsList = UserAssignments.GetUserAssignmentsList(xlWorkbook);
             List<MeasureAggregations> measureAggregationsList =
@@ -63,10 +67,11 @@ namespace JsonConverter
             CompressionSettings compressionSettings = CompressionSettings.GetCompressionSettings(xlWorkbook);
             
             
-            
+            // calling the assign methods with sitesList and userAssignmentsList as passing Parameter
             Sites.AssignUserAssignmentsToSites(sitesList, userAssignmentsList);
             Sites.AssignMeasureAggregationsToSites(sitesList, measureAggregationsList);
             
+            // serializing the Object
             string jsonSites = JsonConvert.SerializeObject(sitesList, new JsonSerializerSettings()
             {
                 ContractResolver = new CamelCasePropertyNamesContractResolver(),
@@ -74,6 +79,8 @@ namespace JsonConverter
                 NullValueHandling = NullValueHandling.Ignore,
                 DateFormatHandling = DateFormatHandling.IsoDateFormat
             });
+            
+            // Output as Json File
             Console.WriteLine(outputFilePath);
             File.WriteAllText(Path.Combine(outputFilePath.ToString(), "outputSites.json"), "{\"sites\":" + jsonSites + "}");
 

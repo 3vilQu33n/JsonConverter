@@ -7,12 +7,12 @@ namespace JsonConverter
 {
     public class MeasureAggregations
     {
-        [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(EntityName);
+        [JsonIgnore] private bool IsFilled => !string.IsNullOrEmpty(EntityName);
         [JsonIgnore] public  string EntityName { get; set; }
         [JsonIgnore] public  string EntityType { get; set; }
 
-        public  string MeasureGroup { get; set; }
-        public  string MeasureType { get; set; }
+        private  string MeasureGroup { get; set; }
+        private  string MeasureType { get; set; }
 
         public static List<MeasureAggregations> GetMeasureAggregationsList(Excel.Workbook dasWorkbook)
         {

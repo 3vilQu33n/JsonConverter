@@ -8,13 +8,13 @@ namespace JsonConverter
 {
     public class UserAssignments
     {
-        [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(EntityName);
+        [JsonIgnore] private bool IsFilled => !string.IsNullOrEmpty(EntityName);
         [JsonIgnore] public  string EntityName { get; set; }
         [JsonIgnore] public  string EntityType { get; set; }
-        public string UserName { get; set; }
-        public string[] RoleNames { get; set; }
+        private string UserName { get; set; }
+        private string[] RoleNames { get; set; }
 
-        public  void SetRoleNames(string roleNames)
+        private  void SetRoleNames(string roleNames)
         {
             RoleNames = roleNames.Split(',');
             for (int i = 0; i < RoleNames.Length; i++)
@@ -28,9 +28,9 @@ namespace JsonConverter
         
         
 
-        public string RolePackageName { get; set; }
+        private string RolePackageName { get; set; }
 
-        public void SetRolePackageName(string rolePackageName)
+        private void SetRolePackageName(string rolePackageName)
         {
             if (RoleNames == null || (RoleNames != null && RoleNames.Length == 0))
             {

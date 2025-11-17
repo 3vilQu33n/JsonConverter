@@ -7,20 +7,20 @@ namespace JsonConverter
 {
     public class Sites
     {
-        public List<UserAssignments> UserAssignments;
-        public List<MeasureAggregations> MeasureAggregations;
+        private List<UserAssignments> _userAssignments;
+        private List<MeasureAggregations> _measureAggregations;
         [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(Name);
 
 
         [JsonIgnore] string WorksheetName { get; set; }
-        public string Name { get; set; }
-        public string AddressLine { get; set; }
-        public  string PostalCode { get; set; }
-        public  string City { get; set; }
-        public  string Country { get; set; }
-        public   double Latitude { get; set; }
+        private string Name { get; set; }
+        private string AddressLine { get; set; }
+        private string PostalCode { get; set; }
+        private  string City { get; set; }
+        private  string Country { get; set; }
+        private   double Latitude { get; set; }
 
-        public  void SetLatitude(string latitude)
+        private  void SetLatitude(string latitude)
         {
             try
             {
@@ -33,9 +33,9 @@ namespace JsonConverter
             }
         }
 
-        public  double Longitude { get; set; }
+        private  double Longitude { get; set; }
 
-        public  void SetLongitude(string longitude)
+        private  void SetLongitude(string longitude)
         {
             try
             {
@@ -48,13 +48,13 @@ namespace JsonConverter
             }
         }
 
-        public  string SiteType { get; set; }
-        public  string Subpage { get; set; }
+        private  string SiteType { get; set; }
+        private  string Subpage { get; set; }
 
         public Sites()
         {
-            UserAssignments = new List<UserAssignments>();
-            MeasureAggregations = new List<MeasureAggregations>();
+            _userAssignments = new List<UserAssignments>();
+            _measureAggregations = new List<MeasureAggregations>();
         }
         
         public static List<Sites> GetSitesList(Excel.Workbook dasWorkbook)
@@ -153,12 +153,12 @@ namespace JsonConverter
                     if (userAssignmentsList[j].EntityType == "Site" &&
                         userAssignmentsList[j].EntityName == currentSite.Name)
                     {
-                        currentSite.UserAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
+                        currentSite._userAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
                     }
                 }
-                if (currentSite.UserAssignments.Count==0)
+                if (currentSite._userAssignments.Count==0)
                 {
-                    currentSite.UserAssignments = null;
+                    currentSite._userAssignments = null;
                 }
             }
         }
@@ -175,13 +175,13 @@ namespace JsonConverter
                     if (measureAggregationsList[j].EntityType == "Site" &&
                         measureAggregationsList[j].EntityName == currentSite.Name)
                     {
-                        currentSite.MeasureAggregations.Add(
+                        currentSite._measureAggregations.Add(
                             JsonConverter.MeasureAggregations.CopyMeasureAggregation(measureAggregationsList[j]));;
                     }
                 }
-                if (currentSite.MeasureAggregations.Count==0)
+                if (currentSite._measureAggregations.Count==0)
                 {
-                    currentSite.MeasureAggregations = null;
+                    currentSite._measureAggregations = null;
                 }
             } 
         }

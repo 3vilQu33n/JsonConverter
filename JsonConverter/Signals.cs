@@ -7,11 +7,11 @@ namespace JsonConverter
 {
     public class Signals
     {
-        public List<UserAssignments> UserAssignments;
-        public List<ScriptSignals> ScriptSignals;
-        public CompressionSettings CompressionSettings;
-        [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(Name);
-        public bool Active { get; set; }
+        private List<UserAssignments> _userAssignments;
+        private List<ScriptSignals> _scriptSignals;
+        private CompressionSettings _compressionSettings;
+        [JsonIgnore] private bool IsFilled => !string.IsNullOrEmpty(Name);
+        private bool Active { get; set; }
         
 
         public void SetActive(string active)
@@ -26,13 +26,13 @@ namespace JsonConverter
                 Active = true;
             }
         }
-        public string DeviceName { get; set; }
-        public string Name { get; set; }
-        public string Alias { get; set; }
-        public string Description { get; set; }
-        public double Counter { get; set; }
+        private string DeviceName { get; set; }
+        private string Name { get; set; }
+        private string Alias { get; set; }
+        private string Description { get; set; }
+        private double Counter { get; set; }
 
-        public void SetCounter(string counter)
+        private void SetCounter(string counter)
         {
             try
             {
@@ -44,9 +44,9 @@ namespace JsonConverter
                 Counter = 0;
             }
         }
-        public double CounterOverflow { get; set; }
+        private double CounterOverflow { get; set; }
 
-        public void SetCounterOverflow(string counterOverflow)
+        private void SetCounterOverflow(string counterOverflow)
         {
             try
             {
@@ -58,11 +58,11 @@ namespace JsonConverter
                 CounterOverflow = 0;
             }
         }
-        public string Type { get; set; }
-        public string Configuration { get; set; }
-        public double Factor { get; set; }
+        private string Type { get; set; }
+        private string Configuration { get; set; }
+        private double Factor { get; set; }
 
-        public void SetFactor(string factor)
+        private void SetFactor(string factor)
         {
             try
             {
@@ -74,9 +74,9 @@ namespace JsonConverter
                 Factor = 1;
             }
         }
-        public double ConversionFactorFrom { get; set; }
+        private double ConversionFactorFrom { get; set; }
 
-        public void SetConversionFactorFrom(string conversionFactorFrom)
+        private void SetConversionFactorFrom(string conversionFactorFrom)
         {
             try
             {
@@ -88,9 +88,9 @@ namespace JsonConverter
                 ConversionFactorFrom = 0;
             }
         }
-        public double ConversionFactorTo { get; set; }
+        private double ConversionFactorTo { get; set; }
 
-        public void SetConversionFactorTo(string conversionFactorTo)
+        private void SetConversionFactorTo(string conversionFactorTo)
         {
             try
             {
@@ -102,9 +102,9 @@ namespace JsonConverter
                 ConversionFactorTo = 0;
             }
         }
-        public double Deadband { get; set; }
+        private double Deadband { get; set; }
 
-        public void SetDeadband(string dadband)
+        private void SetDeadband(string dadband)
         {
             try
             {
@@ -117,9 +117,9 @@ namespace JsonConverter
             }
         }
         
-        public int TimeDeadband { get; set; }
+        private int TimeDeadband { get; set; }
 
-        public void SetTimeDeadband(string timeDeadband)
+        private void SetTimeDeadband(string timeDeadband)
         {
             try
             {
@@ -131,9 +131,9 @@ namespace JsonConverter
                 TimeDeadband = 0;
             }
         }
-        public double PlausibilityDelta { get; set; }
+        private double PlausibilityDelta { get; set; }
 
-        public void SetPlausibilityDelta(string plausibilityDelta)
+        private void SetPlausibilityDelta(string plausibilityDelta)
         {
             try
             {
@@ -145,9 +145,9 @@ namespace JsonConverter
                 PlausibilityDelta = 0;
             }
         }
-        public int GapInterval { get; set; }
+        private int GapInterval { get; set; }
 
-        public void SetGapInterval(string gapInterval)
+        private void SetGapInterval(string gapInterval)
         {
             try
             {
@@ -159,9 +159,9 @@ namespace JsonConverter
                 GapInterval = 0;
             }
         }
-        public bool Interpolate { get; set; }
+        private bool Interpolate { get; set; }
 
-        public void SetInterpolate(string interpolate)
+        private void SetInterpolate(string interpolate)
         {
             try
             {
@@ -173,9 +173,9 @@ namespace JsonConverter
                 Interpolate = false;
             }
         }
-        public int InactivityInterval { get; set; }
+        private int InactivityInterval { get; set; }
 
-        public void SetInactivityInterval(string inactivityInterval)
+        private void SetInactivityInterval(string inactivityInterval)
         {
             try
             {
@@ -187,9 +187,9 @@ namespace JsonConverter
                 InactivityInterval = 0;
             }
         }
-        public bool Log { get; set; }
+        private bool Log { get; set; }
 
-        public void SetLog(string log)
+        private void SetLog(string log)
         {
             try
             {
@@ -201,9 +201,9 @@ namespace JsonConverter
                 Log = true;
             }
         }
-        public bool Stream { get; set; }
+        private bool Stream { get; set; }
 
-        public void SetStream(string stream)
+        private void SetStream(string stream)
         {
             try
             {
@@ -216,9 +216,9 @@ namespace JsonConverter
             }
         }
         
-        public int Mode { get; set; }
+        private int Mode { get; set; }
 
-        public void SetMode(string mode)
+        private void SetMode(string mode)
         {
             try
             {
@@ -230,9 +230,9 @@ namespace JsonConverter
                 Mode = 0;
             }
         }
-        public int Script { get; set; }
+        private int Script { get; set; }
 
-        public void SetScript(string script)
+        private void SetScript(string script)
         {
             try
             {
@@ -244,9 +244,9 @@ namespace JsonConverter
                 Script = 0;
             }
         }
-        public int ReadAccess { get; set; }
+        private int ReadAccess { get; set; }
 
-        public void SetReadAccess(string readAccess)
+        private void SetReadAccess(string readAccess)
         {
             try
             {
@@ -258,9 +258,9 @@ namespace JsonConverter
                 ReadAccess = 2;
             }
         }
-        public int WriteAccess { get; set; }
+        private int WriteAccess { get; set; }
 
-        public void SetWriteAccess(string writeAccess)
+        private void SetWriteAccess(string writeAccess)
         {
             try
             {
@@ -272,9 +272,9 @@ namespace JsonConverter
                 WriteAccess = 0;
             }
         }
-        public int MinValue { get; set; }
+        private int MinValue { get; set; }
 
-        public void SetMinValue(string minValue)
+        private void SetMinValue(string minValue)
         {
             try
             {
@@ -286,9 +286,9 @@ namespace JsonConverter
                 MinValue = 0;
             }
         }
-        public int MaxValue { get; set; }
+        private int MaxValue { get; set; }
 
-        public void SetMaxValue(string maxValue)
+        private void SetMaxValue(string maxValue)
         {
             try
             {
@@ -300,9 +300,9 @@ namespace JsonConverter
                 MaxValue = 0;
             }
         }
-        public bool IsCounter { get; set; }
+        private bool IsCounter { get; set; }
 
-        public void SetIsCounter(string isCounter)
+        private void SetIsCounter(string isCounter)
         {
             try
             {
@@ -314,9 +314,9 @@ namespace JsonConverter
                 IsCounter = false;
             }
         }
-        public bool UseAbsoluteValue { get; set; }
+        private bool UseAbsoluteValue { get; set; }
 
-        public void SetUseAbsoluteValue(string useAbsoluteValue)
+        private void SetUseAbsoluteValue(string useAbsoluteValue)
         {
             try
             {
@@ -328,9 +328,9 @@ namespace JsonConverter
                 UseAbsoluteValue = false;
             }
         }
-        public int CompressionAlgorithm { get; set; }
+        private int CompressionAlgorithm { get; set; }
 
-        public void SetCompressionAlgorithm(string compressionAlgorithm)
+        private void SetCompressionAlgorithm(string compressionAlgorithm)
         {
             try
             {
@@ -342,9 +342,9 @@ namespace JsonConverter
                 CompressionAlgorithm = 0;
             }
         }
-        public int StaleDataDetectionInterval { get; set; }
+        private int StaleDataDetectionInterval { get; set; }
 
-        public void SetStaleDataDetectionInterval(string staleDataDetectionIntervalstaleDataDetectionInterval)
+        private void SetStaleDataDetectionInterval(string staleDataDetectionIntervalstaleDataDetectionInterval)
         {
             try
             {
@@ -357,11 +357,11 @@ namespace JsonConverter
             }
         }
 
-        public Signals()
+        private Signals()
         {
-            UserAssignments = new List<UserAssignments>();
-            ScriptSignals = new List<ScriptSignals>();
-            CompressionSettings = new CompressionSettings();
+            _userAssignments = new List<UserAssignments>();
+            _scriptSignals = new List<ScriptSignals>();
+            _compressionSettings = new CompressionSettings();
         }
 
         public static List<Signals> GetSignalsList(Excel.Workbook dasWorkbook)
@@ -518,15 +518,15 @@ namespace JsonConverter
                                     }
                                     else if (header == ExcelVariables.Signals.deviation)
                                     {
-                                        signals.CompressionSettings.SetDeviation(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
+                                        signals._compressionSettings.SetDeviation(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
                                     }
                                     else if (header == ExcelVariables.Signals.minimumTimeInterval)
                                     {
-                                        signals.CompressionSettings.SetMinimumTimeInterval(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
+                                        signals._compressionSettings.SetMinimumTimeInterval(((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
                                     }
                                     else if (header == ExcelVariables.Signals.maximumTimeInterval)
                                     {
-                                        signals.CompressionSettings.SetMaximumTimeInterval(
+                                        signals._compressionSettings.SetMaximumTimeInterval(
                                             ((Excel.Range)localWorksheet.Cells[row, column]).Value.ToString());
                                     }
                                     
@@ -561,12 +561,12 @@ namespace JsonConverter
                 {
                     if (userAssignmentsList[j].EntityType == "Signals")
                     {
-                        currentSignal.UserAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
+                        currentSignal._userAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
                     }
                 }
-                if (currentSignal.UserAssignments.Count == 0)
+                if (currentSignal._userAssignments.Count == 0)
                 {
-                    currentSignal.UserAssignments = null;
+                    currentSignal._userAssignments = null;
                 }
             }
         }
@@ -580,12 +580,12 @@ namespace JsonConverter
                 currentSignal = signalsList[i];
                 for (int j = 0; j < scriptSignalsList.Count; j++)
                 {
-                    currentSignal.ScriptSignals.Add(JsonConverter.ScriptSignals.CopyScriptSignals(scriptSignalsList[j]));
+                    currentSignal._scriptSignals.Add(JsonConverter.ScriptSignals.CopyScriptSignals(scriptSignalsList[j]));
                 }
 
-                if (currentSignal.ScriptSignals.Count == 0)
+                if (currentSignal._scriptSignals.Count == 0)
                 {
-                    currentSignal.ScriptSignals = null;
+                    currentSignal._scriptSignals = null;
                 }
             }
         }

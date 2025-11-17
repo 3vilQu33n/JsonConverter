@@ -3,20 +3,18 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Excel = Microsoft.Office.Interop.Excel;
 
-
-
 namespace JsonConverter
 {
     public class Areas
     {
           [JsonIgnore] private bool IsFilled => !string.IsNullOrEmpty(SiteName);
-          public List<UserAssignments> UserAssignments;
-          public List<MeasureAggregations> MeasureAggregations;
-          public  string SiteName { get; set; }
+          private List<UserAssignments> _userAssignments;
+          private List<MeasureAggregations> _measureAggregations;
+          private  string SiteName { get; set; }
 
-          public  string[] Path { get; set; }
+          private  string[] Path { get; set; }
 
-          public  void SetPath(string path)
+          private  void SetPath(string path)
           {
               Path = path.Split('/');
               for (int i = 0; i < Path.Length; i++)
@@ -25,12 +23,12 @@ namespace JsonConverter
               }
           }
 
-          public  string Page { get; set; }
+          private  string Page { get; set; }
 
           public Areas()
           {
-              UserAssignments = new List<UserAssignments>();
-              MeasureAggregations = new List<MeasureAggregations>();
+              _userAssignments = new List<UserAssignments>();
+              _measureAggregations = new List<MeasureAggregations>();
           }
 
           public static List<Areas> GetAreasList(Excel.Workbook dasWorkbook)
@@ -105,12 +103,12 @@ namespace JsonConverter
                   {
                       if (userAssignmentsList[j].EntityType == "Area" && userAssignmentsList[j].EntityName == currentArea.SiteName)
                       {
-                          currentArea.UserAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
+                          currentArea._userAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
                       }
                   }
-                  if (currentArea.UserAssignments.Count==0)
+                  if (currentArea._userAssignments.Count==0)
                   {
-                      currentArea.UserAssignments = null;
+                      currentArea._userAssignments = null;
                   }
               }
           }
@@ -126,12 +124,12 @@ namespace JsonConverter
                   {
                       if (measureAggregationsList[j].EntityType == "Area" && measureAggregationsList[j].EntityName == currentArea.SiteName)
                       {
-                          currentArea.MeasureAggregations.Add(JsonConverter.MeasureAggregations.CopyMeasureAggregation(measureAggregationsList[j]));
+                          currentArea._measureAggregations.Add(JsonConverter.MeasureAggregations.CopyMeasureAggregation(measureAggregationsList[j]));
                       }
                   }
-                  if (currentArea.MeasureAggregations.Count==0)
+                  if (currentArea._measureAggregations.Count==0)
                   {
-                      currentArea.MeasureAggregations = null;
+                      currentArea._measureAggregations = null;
                   }
               }
           }

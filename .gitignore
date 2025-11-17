@@ -1,6 +1,21 @@
+# Build-Output
 bin/
 obj/
-/packages/
+packages/
+
+# Rider / ReSharper / VS / VSCode
 riderModule.iml
-/_ReSharper.Caches/
+_ReSharper.Caches/
+.vs/
+.idea/
+.vscode/
+
+# User-spezifische Dateien
+*.user
+*.suo
+
+# Mac-spezifisches Zeug
+.DS_Store
+
+# Sonstige Projektdateien
 /JsonConverter/ClassDiagram1.cd

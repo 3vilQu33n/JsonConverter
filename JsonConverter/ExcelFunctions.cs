@@ -17,12 +17,6 @@ namespace JsonConverter
             Excel.Range lastCell = wks.Cells.SpecialCells(Excel.XlCellType.xlCellTypeLastCell, Type.Missing);
             return lastCell.Column;
         }
-
-        public DefaultContractResolver ContractResolver = new DefaultContractResolver()
-        {
-            NamingStrategy = new CamelCaseNamingStrategy()
-        };
-
         
     }
 }

@@ -8,17 +8,17 @@ namespace JsonConverter
     public class Devices
     {
         
-        public List<UserAssignments> UserAssignments;
-        [JsonIgnore]public bool IsFilled => !string.IsNullOrEmpty(Adapter);
-        [JsonIgnore] public string EntityName { get; set; }
-        public  string Adapter { get; set; }
-        public  string Name { get; set; }
-        public  string Alias { get; set; }
-        public  string Description { get; set; }
-        public  string Site { get; set; }
-        public  string[] AreaPath { get; set; }
+        private List<UserAssignments> _userAssignments;
+        [JsonIgnore]private bool IsFilled => !string.IsNullOrEmpty(Adapter);
+        [JsonIgnore] private string EntityName { get; set; }
+        private  string Adapter { get; set; }
+        private  string Name { get; set; }
+        private  string Alias { get; set; }
+        private  string Description { get; set; }
+        private  string Site { get; set; }
+        private  string[] AreaPath { get; set; }
 
-        public void SetAreaPath(string areaPath)
+        private void SetAreaPath(string areaPath)
         {
             AreaPath = areaPath.Split('/');
             for (int i = 0; i < AreaPath.Length; i++)
@@ -26,9 +26,9 @@ namespace JsonConverter
                 AreaPath[i] = AreaPath[i].Trim();
             }
         }
-        public  string[] OrgUnitPath { get; set; }
+        private  string[] OrgUnitPath { get; set; }
 
-        public  void SetOrgUnitPath(string orgUnitPath)
+        private  void SetOrgUnitPath(string orgUnitPath)
         {
             OrgUnitPath = orgUnitPath.Split('/');
             for (int i = 0; i < OrgUnitPath.Length; i++)
@@ -37,9 +37,9 @@ namespace JsonConverter
             }
         }
 
-        public  bool Visible { get; set; }
+        private  bool Visible { get; set; }
 
-        public  void SetVisible(string visible)
+        private  void SetVisible(string visible)
         {
             try
             {
@@ -52,9 +52,9 @@ namespace JsonConverter
             }
         }
 
-        public  bool Active { get; set; }
+        private  bool Active { get; set; }
 
-        public  void SetActive(string active)
+        private  void SetActive(string active)
         {
             try
             {
@@ -67,14 +67,14 @@ namespace JsonConverter
             }
         }
 
-        public  string DeviceType { get; set; }
-        public  string Manufacturer { get; set; }
-        public  string Model { get; set; }
-        public  string HwVersion { get; set; }
-        public  string SwVersion { get; set; }
-        public  string Configuration { get; set; }
+        private  string DeviceType { get; set; }
+        private  string Manufacturer { get; set; }
+        private  string Model { get; set; }
+        private  string HwVersion { get; set; }
+        private  string SwVersion { get; set; }
+        private  string Configuration { get; set; }
 
-        public void SetConfiguration(string configuration)
+        private void SetConfiguration(string configuration)
         {
             try
             {
@@ -85,9 +85,9 @@ namespace JsonConverter
                 Configuration = null;
             }
         }
-        public  int OverwriteEventPriorityValue { get; set; }
+        private  int OverwriteEventPriorityValue { get; set; }
 
-        public  void SetOverwriteEventPriorityValue(string overwriteEventPriorityValue)
+        private  void SetOverwriteEventPriorityValue(string overwriteEventPriorityValue)
         {
             try
             {
@@ -100,9 +100,9 @@ namespace JsonConverter
             }
         }
 
-        public  uint SuppressionMode { get; set; }
+        private  uint SuppressionMode { get; set; }
 
-        public  void SetSuppressionMode(string suppressionMode)
+        private  void SetSuppressionMode(string suppressionMode)
         {
             try
             {
@@ -115,9 +115,9 @@ namespace JsonConverter
             }
         }
 
-        public bool SuppressAlarms { get; set; }
+        private bool SuppressAlarms { get; set; }
 
-        public  void SetSuppressAlarms(string suppressAlarms)
+        private  void SetSuppressAlarms(string suppressAlarms)
         {
             try
             {
@@ -130,9 +130,9 @@ namespace JsonConverter
             }
         }
 
-        public  DateTime? SuppressionStartDate { get; set; }
+        private  DateTime? SuppressionStartDate { get; set; }
 
-        public  void SetSuppressionStartDate(string suppressionStartDate)
+        private  void SetSuppressionStartDate(string suppressionStartDate)
         {
             try
             {
@@ -145,9 +145,9 @@ namespace JsonConverter
             }
         }
 
-        public  DateTime? SuppressionEndDate { get; set; }
+        private  DateTime? SuppressionEndDate { get; set; }
 
-        public  void SetSuppressionEndDate(string suppressionEndDate)
+        private  void SetSuppressionEndDate(string suppressionEndDate)
         {
             try
             {
@@ -162,7 +162,7 @@ namespace JsonConverter
 
         public Devices()
         {
-            UserAssignments = new List<UserAssignments>();
+            _userAssignments = new List<UserAssignments>();
         }
 
         public static List<Devices> GetDevicesList(Excel.Workbook dasWorkbook)
@@ -311,13 +311,13 @@ namespace JsonConverter
                 {
                     if (userAssignmentsList[j].EntityType == "Device" && userAssignmentsList[j].EntityName == currentDevice.Site)
                     {
-                        currentDevice.UserAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
+                        currentDevice._userAssignments.Add(JsonConverter.UserAssignments.CopyUserAssignment(userAssignmentsList[j]));
                     }
                 }
                 
-                if (currentDevice.UserAssignments.Count==0)
+                if (currentDevice._userAssignments.Count==0)
                 {
-                    currentDevice.UserAssignments = null;
+                    currentDevice._userAssignments = null;
                 }
             }
             

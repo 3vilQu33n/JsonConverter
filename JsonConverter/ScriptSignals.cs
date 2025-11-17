@@ -8,12 +8,12 @@ namespace JsonConverter
     public class ScriptSignals
     {
         [JsonIgnore] public bool IsFilled => !string.IsNullOrEmpty(DeviceName);
-        public string DeviceName { get; set; }
-        public string SignalName { get; set; }
-        public string ParameterName { get; set; }
-        public double TestValue { get; set; }
+        private string DeviceName { get; set; }
+        private string SignalName { get; set; }
+        private string ParameterName { get; set; }
+        private double TestValue { get; set; }
 
-        public void SetTestValue(string testValue)
+        private void SetTestValue(string testValue)
         {
             try
             {

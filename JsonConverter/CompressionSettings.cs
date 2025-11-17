@@ -1,15 +1,12 @@
 using System;
-using System.Reflection.Emit;
 using Excel = Microsoft.Office.Interop.Excel;
-using Newtonsoft.Json;
 
 
 namespace JsonConverter
 {
     public class CompressionSettings
     {
-        
-        public int Deviation { get; set; }
+        private int Deviation { get; set; }
 
         public void SetDeviation(string deviation)
         {
@@ -23,7 +20,7 @@ namespace JsonConverter
                 Deviation = 0;
             }
         }
-        public int MinimumTimeInterval { get; set; }
+        private int MinimumTimeInterval { get; set; }
 
         public void SetMinimumTimeInterval(string minimumTimeInterval)
         {
@@ -37,7 +34,7 @@ namespace JsonConverter
                 MinimumTimeInterval = 0;
             }
         }
-        public int MaximumTimeInterval { get; set; }
+        private int MaximumTimeInterval { get; set; }
 
         public void SetMaximumTimeInterval(string maximumTimeInterval)
         {
